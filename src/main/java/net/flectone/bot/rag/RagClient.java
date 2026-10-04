@@ -338,6 +338,10 @@ public class RagClient {
 //                    return;
 //                }
 
+                if (json.has("close") && json.get("close").getAsBoolean()) {
+                    return;
+                }
+
                 String chunk = chunk(json);
                 if (StringUtils.isNotEmpty(chunk)) {
                     thinking |= chunk.contains("<think>");
