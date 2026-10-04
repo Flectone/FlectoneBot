@@ -162,7 +162,7 @@ public class RagClient {
 
     private JsonObject chatRequest(String query, List<String> attachmentUrls) {
         JsonObject body = new JsonObject();
-        body.addProperty("mode", "chat");
+        body.addProperty("mode", "automatic");
 
         StringBuilder message = new StringBuilder(StringUtils.defaultString(query));
         JsonArray attachments = new JsonArray();
