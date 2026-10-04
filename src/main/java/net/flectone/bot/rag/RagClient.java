@@ -177,7 +177,12 @@ public class RagClient {
             body.add("attachments", attachments);
         }
 
-        body.addProperty("message", message.toString());
+        String finalMessage = message.toString().trim();
+        if (finalMessage.isEmpty()) {
+            finalMessage = "Describe the image";
+        }
+
+        body.addProperty("message", finalMessage);
         return body;
     }
 
