@@ -37,17 +37,17 @@ public class HoneypotListener implements EventListener<MessageCreateEvent> {
 
         return Mono.justOrEmpty(event.getMember())
                 .filter(member -> !member.isBot())
-                .flatMap(this::ban);
+                .flatMap(this::softban);
     }
 
-    private Mono<Void> ban(Member member) {
+    private Mono<Void> softban(Member member) {
         logger.info("Banning {} for writing in the honeypot channel", member.getId().asLong());
 
         return member.ban(BanQuerySpec.builder()
                 .reason(BAN_REASON)
                 .deleteMessageSeconds(DELETE_MESSAGE_SECONDS)
                 .build()
-        );
+        ).then(member.unban(BAN_REASON));
     }
 
 }
