@@ -136,6 +136,7 @@ public record Integration(
                 List<Long> forumIds,
                 Long permissionRole,
                 Long closeTagId,
+                List<Long> skipDumpTagIds,
                 Paste paste,
                 Release release,
                 EmbedMessage created,

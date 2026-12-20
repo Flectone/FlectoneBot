@@ -34,6 +34,8 @@ discord:
     - 1271850075064369152
     permission_role: 959813465025949747
     close_tag_id: 1285574391144644630
+    skip_dump_tag_ids:
+    - 1584344863220965379
     paste:
       link_pattern: "https?://(?:www\\.)?pastes\\.dev/([A-Za-z0-9]+)"
       raw_url: "https://api.pastes.dev/<key>"
@@ -62,6 +64,10 @@ discord:
         embed:
           color: "#5865f2"
           description: "Расскажи что происходит и что ты ждал вместо этого, приложи логи сервера\nTell what happens and what you expected instead, attach the server logs"
+      1584344863220965379:
+        embed:
+          color: "#2ecc71"
+          description: "Чтобы аддон попал на сайт https://flectone.net/pulse/, укажи в теме\n- Автор\n- Название\n- Описание (RU / EN)\n- Ссылка на продукт\n- Ссылка на аватарку\n\nTo list your addon on https://flectone.net/pulse/, include in the post\n- Author\n- Name\n- Description (RU / EN)\n- Project link\n- Avatar link"
     dump:
       embed:
         color: "#4287f5"

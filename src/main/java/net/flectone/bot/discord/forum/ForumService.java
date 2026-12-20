@@ -89,6 +89,8 @@ public class ForumService {
         if (forum == null) return Mono.empty();
 
         if (dumpReader.findLink(starter.getContent()).isEmpty()) {
+            if (skipsDump(post, forum)) return Mono.empty();
+
             return messageSender.reply(starter, forum.noLink(), placeholders(post, starter));
         }
 
@@ -183,6 +185,19 @@ public class ForumService {
 
     private String closeSuffix(Snowflake authorId) {
         return ID_SEPARATOR + authorId.asString();
+    }
+
+    private boolean skipsDump(ThreadChannel post, Integration.Discord.Forum forum) {
+        List<Long> skipTagIds = forum.skipDumpTagIds();
+        if (skipTagIds == null || skipTagIds.isEmpty()) return false;
+
+        for (Snowflake tagId : post.getAppliedTagsIds()) {
+            if (skipTagIds.contains(tagId.asLong())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private List<Integration.WithEmbed> tagAnswers(ThreadChannel post, Integration.Discord.Forum forum) {
